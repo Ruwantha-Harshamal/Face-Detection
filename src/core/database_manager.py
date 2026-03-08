@@ -23,15 +23,16 @@ class DatabaseManager:
     Uses SQLite for data storage.
     """
     
-    def __init__(self, db_path: str = "face_recognition.db", db_type: str = "sqlite"):
+    def __init__(self, db_path: str = None, db_type: str = "sqlite"):
         """
         Initialize database manager.
         
         Args:
-            db_path: Path to SQLite database file
+            db_path: Path to SQLite database file (defaults to config)
             db_type: Database type (only 'sqlite' supported)
         """
-        self.db_path = db_path
+        from src.core import config
+        self.db_path = db_path or config.SQLITE_DB_PATH
         self.db_type = db_type
         self.conn = None
         self._connect()

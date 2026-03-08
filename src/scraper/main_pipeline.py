@@ -30,11 +30,14 @@ def extract_domain_name(url: str) -> str:
     return domain
 
 
-def auto_deduplicate(db: DatabaseManager, db_path: str = 'face_recognition.db'):
+def auto_deduplicate(db: DatabaseManager, db_path: str = None):
     """
     Automatically remove duplicate images, keeping best versions
     Integrated deduplication - runs after each scrape
     """
+    if db_path is None:
+        db_path = config.SQLITE_DB_PATH
+    
     logger.info("\n" + "="*70)
     logger.info("AUTO-DEDUPLICATION")
     logger.info("="*70)
@@ -312,7 +315,7 @@ def main():
         
         # Auto-deduplicate
         logger.info("\nRunning auto-deduplication...")
-        auto_deduplicate(db)
+        auto_deduplicate(db, config.SQLITE_DB_PATH)
         
         # Show statistics
         stats = db.get_statistics()

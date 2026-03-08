@@ -80,9 +80,16 @@ class FaceProcessor:
             bbox = detection['box']  # [x, y, width, height]
             x, y, w, h = bbox
             
+            # Fix negative coordinates (MTCNN sometimes returns them)
+            x = max(0, x)
+            y = max(0, y)
+            
             # Extract face region
             try:
                 face_image = image.crop((x, y, x+w, y+h))
+                if face_image.width == 0 or face_image.height == 0:
+                    logger.warning("  Face %d: Skip (zero-sized crop)", i+1)
+                    continue
             except Exception as e:  # Catch all crop errors
                 logger.warning("  Face %d: Failed to crop - %s", i+1, e)
                 continue

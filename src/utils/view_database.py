@@ -1,14 +1,17 @@
-"""
-View Face Recognition Database
-Simple script to browse database contents
-"""
-
+import os
+import sys
 import sqlite3
 from datetime import datetime
 
-def view_database(db_path='face_recognition.db'):
+# Add project root to path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+
+def view_database(db_path=None):
     """View database contents in a user-friendly format"""
-    
+    from src.core import config
+    if db_path is None:
+        db_path = config.SQLITE_DB_PATH
+        
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
@@ -112,14 +115,16 @@ def view_database(db_path='face_recognition.db'):
     print("\n🔍 FAISS INDEX:")
     print("-" * 70)
     try:
-        with open('faiss_index.bin', 'rb') as f:
+        from src.core import config
+        with open(config.FAISS_INDEX_PATH, 'rb') as f:
             size_bytes = len(f.read())
             size_mb = size_bytes / (1024 * 1024)
+            print(f"Index File: {config.FAISS_INDEX_PATH}")
             print(f"Index File Size: {size_mb:.2f} MB")
             print(f"Vectors Indexed: {total_faces}")
             print(f"Dimensions: 512")
     except FileNotFoundError:
-        print("FAISS index not found!")
+        print(f"FAISS index not found at {config.FAISS_INDEX_PATH}!")
     
     print("\n" + "="*70)
     print("✓ Database view complete")

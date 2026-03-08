@@ -204,7 +204,7 @@ def auto_cluster(db, threshold: float = 0.6, min_samples: int = 2, clear_existin
 
 def main():
     """Main function for running clustering as standalone script."""
-    from database_manager import DatabaseManager
+    from src.core.database_manager import DatabaseManager
     
     # Initialize database
     database = DatabaseManager(db_path=config.SQLITE_DB_PATH, db_type=config.DB_TYPE)
